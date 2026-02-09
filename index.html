@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hi abbu</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --lavender: #c4a2ff;
+      --lavender-dark: #8c63d5;
+      --rose: #ffb3c7;
+      --cream: #fff6fb;
+      --ink: #3c2f4d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Poppins", sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at top, #ffeaf4 0%, #f3e8ff 50%, #f6f1ff 100%);
+      overflow: hidden;
+    }
+
+    /* Sparkles */
+    .sparkle {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 70%);
+      filter: blur(3px);
+      animation: float 7s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    .sparkle.one { top: 6%; left: 10%; }
+    .sparkle.two { bottom: 8%; right: 10%; animation-delay: -3s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-25px); }
+    }
+
+    /* Floating hearts */
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart-float {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0.25;
+      animation: rise linear infinite;
+    }
+
+    @keyframes rise {
+      from {
+        transform: translateY(0) scale(0.8);
+      }
+      to {
+        transform: translateY(-120vh) scale(1.2);
+      }
+    }
+
+    /* Card */
+    .card {
+      position: relative;
+      background: rgba(255,255,255,0.75);
+      border-radius: 36px;
+      padding: 70px 80px;
+      text-align: center;
+      box-shadow: 0 30px 70px rgba(140, 99, 213, 0.25);
+      backdrop-filter: blur(10px);
+      animation: appear 1.2s ease forwards;
+      z-index: 1;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 40px;
+      background: linear-gradient(135deg, var(--lavender), var(--rose));
+      opacity: 0.25;
+      filter: blur(18px);
+      z-index: -1;
+      animation: glow 4s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+      0%, 100% { opacity: 0.25; }
+      50% { opacity: 0.45; }
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(30px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    h1 {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(3.2rem, 6vw, 5.8rem);
+      margin-bottom: 30px;
+      color: var(--lavender-dark);
+    }
+
+    /* CTA */
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      border: none;
+      border-radius: 999px;
+      padding: 18px 46px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: white;
+      background: linear-gradient(135deg, var(--lavender), var(--rose));
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 18px 35px rgba(140, 99, 213, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.5) 50%, transparent 70%);
+      transform: translateX(-100%);
+      animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+      to { transform: translateX(100%); }
+    }
+
+    .cta:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 25px 45px rgba(140, 99, 213, 0.45);
+    }
+
+    /* ✨ Enhanced footer note */
+    .footer-note {
+      margin-top: 36px;
+      font-family: "Great Vibes", cursive;
+      font-size: 1.4rem;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #683aa4, #b67094);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 6px 18px rgba(185, 131, 255, 0.35);
+      animation: fadeUp 2.5s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating hearts layer -->
+  <div class="hearts" id="hearts"></div>
+
+  <div class="sparkle one"></div>
+  <div class="sparkle two"></div>
+
+  <main class="card">
+    <h1>Hi abbu</h1>
+    <a class="cta" href="valentine.html">
+      Open me 💜
+    </a>
+    <div class="footer-note">
+      ✨ Oru kutty surprise ondu… thorennu noku 💕 ✨
+    </div>
+  </main>
+
+  <script>
+    const heartsContainer = document.getElementById("hearts");
+    const heartEmojis = ["💜", "💖", "💗", "💕", "💞"];
+
+    for (let i = 0; i < 50; i++) {
+      const heart = document.createElement("div");
+      heart.className = "heart-float";
+      heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 18 + 14 + "px";
+      heart.style.animationDuration = Math.random() * 8 + 6 + "s";
+      heart.style.animationDelay = Math.random() * -20 + "s";
+
+      heartsContainer.appendChild(heart);
+    }
+  </script>
+
+</body>
+</html>

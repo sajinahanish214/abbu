@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Valentine's Day</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet" />
+
+<style>
+:root{
+  --lavender:#c4a2ff;
+  --lavender-dark:#7b4bc4;
+  --rose:#ff6f91;
+  --ink:#3c2f4d;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:"Poppins",sans-serif;
+  background:
+    radial-gradient(circle at top, #ffd6e8, transparent 60%),
+    linear-gradient(180deg,#ffe6f0,#efe6ff);
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:60px 16px;
+  overflow-x:hidden;
+  color:var(--ink);
+}
+
+/* Floating hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  width:14px;
+  height:14px;
+  background:var(--rose);
+  transform:rotate(45deg);
+  opacity:0;
+  animation:floatUp linear infinite;
+  pointer-events:none;
+  filter:blur(.3px);
+}
+
+.heart::before,.heart::after{
+  content:"";
+  position:absolute;
+  width:14px;
+  height:14px;
+  background:var(--rose);
+  border-radius:50%;
+}
+.heart::before{top:-7px}
+.heart::after{left:-7px}
+
+@keyframes floatUp{
+  0%{transform:translateY(0) rotate(45deg);opacity:0}
+  15%{opacity:.5}
+  100%{transform:translateY(-130vh) rotate(45deg);opacity:0}
+}
+
+/* Main card */
+.container{
+  max-width:880px;
+  width:100%;
+  background:rgba(255,255,255,.65);
+  border-radius:36px;
+  padding:56px;
+  backdrop-filter:blur(18px);
+  box-shadow:
+    0 40px 90px rgba(123,75,196,.35),
+    inset 0 0 0 1px rgba(255,255,255,.4);
+  animation:fadeUp 1.2s ease forwards;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+h1{
+  font-family:"Great Vibes",cursive;
+  font-size:clamp(3.4rem,7vw,6.2rem);
+  text-align:center;
+  margin-bottom:26px;
+  color:var(--lavender-dark);
+  text-shadow:0 0 30px rgba(196,162,255,.6);
+}
+
+/* Photo */
+.photo-frame{
+  margin:36px auto;
+  max-width:440px;
+  padding:18px;
+  border-radius:30px;
+  background:linear-gradient(135deg,#ffd4e5,#c4a2ff);
+  box-shadow:0 30px 60px rgba(255,111,145,.45);
+  transform:rotate(-2deg);
+  animation:pulse 4s infinite alternate;
+}
+
+@keyframes pulse{
+  from{transform:rotate(-2deg) scale(1)}
+  to{transform:rotate(-2deg) scale(1.03)}
+}
+
+.photo-frame img{
+  width:100%;
+  border-radius:24px;
+  display:block;
+}
+
+/* Text */
+.messages{
+  text-align:center;
+  font-size:1.15rem;
+  line-height:1.9;
+}
+
+/* Buttons */
+.button-row{
+  display:flex;
+  justify-content:center;
+  gap:22px;
+  margin-top:30px;
+}
+
+button{
+  border:none;
+  border-radius:999px;
+  padding:16px 36px;
+  font-size:1.05rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:.35s ease;
+}
+
+.yes{
+  background:linear-gradient(135deg,#9cffc7,#6ee7b7);
+  box-shadow:0 20px 40px rgba(110,231,183,.5);
+}
+
+.no{
+  background:linear-gradient(135deg,#ffc1d6,#ff8fab);
+  box-shadow:0 20px 40px rgba(255,143,171,.5);
+}
+
+button:hover{
+  transform:translateY(-6px) scale(1.08);
+}
+
+/* Response */
+.response{
+  margin-top:18px;
+  text-align:center;
+  font-size:1.25rem;
+  font-weight:600;
+  min-height:32px;
+  color:#6a3fa0;
+  animation:fadeUp .6s ease;
+}
+
+/* Note */
+.note{
+  margin-top:34px;
+  font-size:1.05rem;
+  line-height:2;
+  padding:26px;
+  background:rgba(255,255,255,.55);
+  border-radius:24px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);
+}
+
+/* Link */
+.center{
+  display:flex;
+  justify-content:center;
+  margin-top:34px;
+}
+
+.next-link{
+  padding:16px 42px;
+  border-radius:999px;
+  background:linear-gradient(135deg,var(--lavender),var(--rose));
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+  box-shadow:0 25px 45px rgba(140,99,213,.5);
+  transition:.35s ease;
+}
+
+.next-link:hover{
+  transform:translateY(-6px) scale(1.1);
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+<h1>Happy Valentine’s Day</h1>
+
+<div class="photo-frame">
+  <img src="rose.jpg" alt="A beautiful rose" />
+</div>
+
+<div class="messages">
+  <p>Idhu dan na ungaluku vanguna gift. Epdi nalla irukka?</p>
+</div>
+
+<div class="button-row">
+  <button class="yes" id="yes-btn">Yes</button>
+  <button class="no" id="no-btn">No</button>
+</div>
+
+<div class="response" id="response"></div>
+
+<div class="note">
+Andha roja idea ku pinnadi real rose kudukkenu nu dan but...
+nerula meet panne mudiyadha karanethinal,
+adhuvu illame real rose vadirume nu dan indha dupe rose. 😊
+<br><br>
+Vangikka maten soltinga seri vere mariye kuduthirelam nu dan indha website.
+</div>
+
+<div class="center">
+  <a class="next-link" href="more.html">More 💕</a>
+</div>
+</main>
+
+<script>
+for(let i=0;i<28;i++){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=7+Math.random()*6+"s";
+  heart.style.animationDelay=Math.random()*5+"s";
+  document.body.appendChild(heart);
+}
+
+const response=document.getElementById("response");
+document.getElementById("yes-btn").onclick=()=>{
+  response.textContent='Kallan (male version of "Kalli") 😁';
+};
+document.getElementById("no-btn").onclick=()=>{
+  response.textContent="Enaku dan yes sollala.. summa idhukavudu yes thattunga 👀";
+};
+</script>
+
+</body>
+</html>
